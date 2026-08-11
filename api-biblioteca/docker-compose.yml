@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: biblioteca-db
+    environment:
+      MYSQL_USER: root
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: biblioteca
+    ports:
+      - "3307:3306"
+    volumes:
+      - biblioteca-db-data:/var/lib/mysql # volume do SERVIÇO (dentro de db:)
+
+volumes:
+   biblioteca-db-data: # declaração GLOBAL (fora de services:)
